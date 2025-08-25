@@ -292,8 +292,8 @@ body {
       <div class="control-item">
         <div class="control-title">游戏模式</div>
         <div class="btn-group">
-          <button id="two-player-btn" class="mode-btn">双人对弈</button>
-          <button id="ai-btn" class="mode-btn active">人机对战</button>
+        <button id="two-player-btn" class="mode-btn" data-mode="twoPlayer">双人对弈</button>
+        <button id="ai-btn" class="mode-btn active" data-mode="ai">人机对战</button>
         </div>
       </div>
 
@@ -347,7 +347,7 @@ body {
     const winModal = document.getElementById('win-modal');
     const winText = document.getElementById('win-text');
     const restartBtn = document.getElementById('restart-btn');
-    const undoBtn = document.getElementById('undo-btn');
+    //const undoBtn = document.getElementById('undo-btn');
     const resetStatsBtn = document.getElementById('reset-stats-btn');
     const modalBtn = document.getElementById('modal-btn');
     const blackWinEl = document.getElementById('black-win');
@@ -1409,7 +1409,7 @@ window.onload = () => {
     // 棋盘容器与控制按钮（若需额外操作可补充）
     const boardContainer = document.getElementById('board-container');
     const resetBtn = document.getElementById('restart-btn');
-    const undoBtn = document.getElementById('undo-btn');
+    //const undoBtn = document.getElementById('undo-btn');
 
     // 2. 初始化棋盘基础配置
     // 适配容器尺寸计算棋子/网格大小
@@ -1537,7 +1537,7 @@ document.addEventListener('keydown', (e) => {
   // 按下Z键+Ctrl：悔棋（符合常规快捷键习惯）
   if (e.key === 'z' && e.ctrlKey && !e.shiftKey) {
     e.preventDefault();
-    undoBtn.click(); // 触发悔棋按钮点击事件
+    //undoBtn.click(); // 触发悔棋按钮点击事件
   }
   // 按下ESC键：关闭胜负弹窗（若显示）
   if (e.key === 'Escape' && winModal.style.display === 'block') {
@@ -1663,14 +1663,14 @@ function loadGameState() {
 
 // 在页面初始化入口函数中添加状态加载逻辑
 // （window.onload 内的"2. 初始化棋盘基础配置"后补充）
-// if (loadGameState()) {
-//   updateStatus('已恢复上次对局');
-//   drawBoard(); // 绘制恢复后的棋盘
-// } else {
-//   // 首次加载或加载失败，初始化空白棋盘
-//   initBoardPos();
-//   drawBoard();
-// }
+if (loadGameState()) {
+   updateStatus('已恢复上次对局');
+   drawBoard(); // 绘制恢复后的棋盘
+ } else {
+//   首次加载或加载失败，初始化空白棋盘
+   initBoardPos();
+   drawBoard();
+ }
 
 // 补充：定期保存对局状态（避免意外刷新丢失进度）
 setInterval(saveGameState, 3000); // 每3秒自动保存一次
